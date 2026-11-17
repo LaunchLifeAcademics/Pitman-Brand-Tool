@@ -1,0 +1,63 @@
+PITMAN BRAND REVIEWER — WINDOWS EXE BUILD KIT
+
+IMPORTANT
+This is a build kit, NOT a compiled executable. No Windows build was executed in
+this environment. End users will NOT need Python after the EXE is successfully
+built. The build machine or GitHub Windows runner DOES need Python/build tooling.
+
+USE YOUR CURRENT SOURCE
+Copy your latest working brand_reviewer.py and index.html into this kit's root.
+Do not substitute the original v0.2 files: they lack later branding/image updates.
+The current index.html should already contain your Pitman logo and embedded favicon.
+This kit does not reimplement or overwrite those interface features.
+No course data or saved project files are required for the build.
+The supplied favicon.ico is used as the Windows EXE icon. Browser favicon styling
+remains controlled by the index.html you supply.
+
+OPTION A — NO LOCAL PYTHON INSTALLATION: GITHUB ACTIONS
+1. Create an organisation-approved PRIVATE GitHub repository. Actions/build minutes
+   must be available under your account/organisation policies.
+2. Extract this kit. Upload its contents AND your current brand_reviewer.py and
+   index.html at the repository root. Preserve the .github/workflows folder path.
+3. Open the repository Actions tab. Choose Build Windows EXE, then Run workflow.
+4. When it succeeds, open that run and download the
+   PitmanBrandReviewer-Windows-x64 artifact.
+5. Extract the artifact. The distributable is PitmanBrandReviewer.exe.
+This uploads application source to GitHub, not your course projects. Ensure your
+organisation permits this. No upload or workflow has been triggered by this kit.
+
+OPTION B — IT BUILDS ON A WINDOWS COMPUTER
+With Python 3.12 x64 installed on the BUILD computer, run from this folder:
+  python -m pip install -r requirements-build.txt
+  python build_windows.py
+The EXE and SHA-256 checksum are produced under dist.
+Only that EXE needs to be distributed to end-user devices.
+
+END-USER EXPERIENCE
+Double-click PitmanBrandReviewer.exe. A small launcher opens and the tool opens
+in the default browser. Keep the launcher open while working. Save the project
+before clicking Close tool. No console window or separate Python installation
+is required. Course preview dependencies hosted online still require connectivity.
+The application serves only on the loopback address, as in the source version.
+A one-file executable may unpack its runtime into a temporary directory at launch.
+
+VALIDATION AND DEPLOYMENT
+The build runs a basic HTTP/UTF-8 smoke test against the packaged executable.
+This is not a full GUI, import/export, image-preview, activity or LMS test.
+Test the result on a Windows x64 device with no Python installed before release.
+Check drag/drop, images, approvals, project reopening, ZIP export and closing.
+This EXE is unsigned. Windows or corporate endpoint controls may flag or block an
+unsigned application. Arrange code signing/IT approval; do not bypass security rules.
+Other operating systems or processor architectures need separate builds.
+Updates to bundled interface/source files require a new EXE build.
+
+FILES
+windows_launcher.py: keeps server lifetime explicit without a terminal.
+build_windows.py: stages supplied source, adds the UTF-8 locale fix when needed,
+  builds one-file/windowed EXE, runs a smoke test and produces a checksum.
+requirements-build.txt: build-only dependency.
+.github/workflows/build-windows.yml: optional Windows-hosted automation.
+
+CHECKS PERFORMED HERE
+Python syntax and YAML structure checks only. No PyInstaller build or Windows EXE
+execution has been performed here. A successful GitHub/Windows run is required.
